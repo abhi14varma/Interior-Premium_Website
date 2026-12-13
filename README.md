@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ATELIER NOIR
 
-## Getting Started
+An editorial website concept for a fictional luxury architecture and interior design studio. It pairs architectural imagery, restrained typography and an ivory, charcoal and bronze palette across the studio's work, services and project enquiries.
 
-First, run the development server:
+> This is a fictional portfolio concept. Project names, client quotes, studio contact details and statistics are illustrative. The enquiry form validates in the browser and simulates a delay; it does not send email or store submissions.
+
+## Run locally
+
+Requirements: Node.js 20.19 or newer and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Useful checks:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Routes
 
-## Learn More
+- `/` — studio introduction, services, selected projects, philosophy and testimonials.
+- `/studio` — philosophy, approach, process and team.
+- `/services` — five service areas with deliverables and enquiry links.
+- `/projects` — category filters for residential, commercial, hospitality and interior projects.
+- `/projects/[slug]` — static project detail pages generated from `src/data/projects.ts`.
+- `/contact` — studio details and validated project enquiry form.
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js 16 App Router and React 19
+- TypeScript and Tailwind CSS 4
+- Framer Motion and Lucide React
+- React Hook Form and Zod
+- Self-hosted Cormorant Garamond and DM Sans font files
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+```text
+src/
+  app/                  App Router pages, metadata, global styles
+  components/           Layout, home, contact, project and UI components
+  data/                 Fictional service, project and testimonial content
+  lib/                  Form schema and submission integration boundary
+  types/                Shared project and service types
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Architectural photography is served from Unsplash via Next.js Image Optimization. The remote image host is configured in `next.config.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Connect a real enquiry service
+
+Replace `submitEnquiryMock` in `src/lib/validations.ts` with a `fetch` call to a protected server endpoint. Add server-side validation and only report delivery success after the API confirms it. The current form intentionally tells visitors that it is a local demo.
+
+## Deploy to Vercel
+
+Import the repository into Vercel and keep the default Next.js build command (`npm run build`). No environment variables are required for the demo. Configure any future email provider and its secrets in Vercel environment variables after the API integration is implemented.
+
+Add a hosted demo URL and screenshots to this README after deploying; neither exists yet.
